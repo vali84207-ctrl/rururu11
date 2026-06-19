@@ -1,7 +1,7 @@
 import { JourneyStep } from "@/components/journey/JourneyStep";
 import type { JourneyStep as JourneyStepType } from "@/types";
 
-const builderSteps: JourneyStepType[] = [
+const baseSteps: JourneyStepType[] = [
   {
     id: "destinations",
     type: "destination",
@@ -36,7 +36,33 @@ const builderSteps: JourneyStepType[] = [
   },
 ];
 
-export function JourneyBuilderPreview() {
+type JourneyBuilderPreviewProps = {
+  countries?: { name: string; tourCount: number }[];
+  tours?: { slug: string; title: string }[];
+};
+
+export function JourneyBuilderPreview({
+  countries = [],
+  tours = [],
+}: JourneyBuilderPreviewProps) {
+  const corridorNames =
+    countries.length > 0
+      ? countries.map((c) => c.name).join(", ")
+      : "the Silk Road corridor";
+
+  const builderSteps = baseSteps.map((step) =>
+    step.id === "destinations"
+      ? {
+          ...step,
+          description: `Select from ${corridorNames}${
+            tours.length > 0
+              ? ` — or start from a curated route like ${tours[0].title}.`
+              : "."
+          }`,
+        }
+      : step
+  );
+
   return (
     <div className="border border-border bg-cream p-6 md:p-10">
       <p className="mb-8 font-sans text-xs font-medium uppercase tracking-[0.2em] text-terracotta">

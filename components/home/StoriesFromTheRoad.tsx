@@ -1,44 +1,15 @@
 import Link from "next/link";
-import { ImagePanel } from "@/components/home/ImagePanel";
 import { Container } from "@/components/shared/Container";
+import { Photo } from "@/components/shared/Photo";
+import type { HomeStory } from "@/lib/domain/types";
 
-const stories = [
-  {
-    slug: "dawn-at-registan",
-    title: "Dawn at the Registan, before the gates open",
-    excerpt:
-      "Samarkand at 5 AM is a different city. Empty squares. Call to prayer echoing off turquoise domes. The first light hitting Ulugbek's madrasa like it has every morning for six hundred years.",
-    author: "Nargiza K.",
-    role: "Guide · Samarkand",
-    readTime: 6,
-    variant: "dawn" as const,
-    featured: true,
-  },
-  {
-    slug: "kashgar-sunday-market",
-    title: "The last great Sunday market",
-    excerpt:
-      "Uyghur traders, Kyrgyz horsemen, Pakistani merchants. The livestock market in Kashgar is not a tourist attraction — it is Tuesday.",
-    author: "Elena M.",
-    role: "Traveler · 2025",
-    readTime: 8,
-    variant: "bazaar" as const,
-    featured: false,
-  },
-  {
-    slug: "crossing-the-pamirs",
-    title: "Three days above the clouds",
-    excerpt:
-      "Hairpin turns at 4,600 meters. A Pamiri family who fed us apricot pilaf and asked nothing in return. Landscapes that refuse to be photographed.",
-    author: "James T.",
-    role: "Traveler · 2025",
-    readTime: 12,
-    variant: "mountain-pass" as const,
-    featured: false,
-  },
-];
+type StoriesFromTheRoadProps = {
+  stories: HomeStory[];
+};
 
-export function StoriesFromTheRoad() {
+export function StoriesFromTheRoad({ stories }: StoriesFromTheRoadProps) {
+  if (stories.length === 0) return null;
+
   const [featured, ...rest] = stories;
 
   return (
@@ -69,10 +40,11 @@ export function StoriesFromTheRoad() {
         </div>
 
         <article className="group mb-12 grid overflow-hidden border border-border md:grid-cols-2">
-          <ImagePanel
-            variant={featured.variant}
-            label={featured.title}
+          <Photo
+            sources={featured.imageSources}
+            alt={featured.imageAlt}
             className="aspect-[16/10] md:aspect-auto md:min-h-[24rem]"
+            sizes="(max-width: 768px) 100vw, 50vw"
           />
           <div className="flex flex-col justify-center p-8 md:p-12">
             <span className="font-sans text-xs uppercase tracking-[0.2em] text-ink-muted">
@@ -96,10 +68,11 @@ export function StoriesFromTheRoad() {
               key={story.slug}
               className="group flex flex-col border-t-2 border-terracotta/30 pt-8"
             >
-              <ImagePanel
-                variant={story.variant}
-                label={story.title}
+              <Photo
+                sources={story.imageSources}
+                alt={story.imageAlt}
                 className="mb-6 aspect-[16/9] w-full"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
               <span className="font-sans text-xs text-ink-muted">
                 {story.readTime} min read

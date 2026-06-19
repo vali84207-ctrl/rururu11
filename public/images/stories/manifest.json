@@ -1,0 +1,9 @@
+{
+  "category": "stories",
+  "instructions": "Story feature photography. Recommended: 1600×900 JPG.",
+  "expected": [
+    { "file": "dawn-at-registan.jpg", "alt": "Dawn at the Registan, before the gates open" },
+    { "file": "kashgar-sunday-market.jpg", "alt": "The last great Sunday market" },
+    { "file": "crossing-the-pamirs.jpg", "alt": "Three days above the clouds" }
+  ]
+}

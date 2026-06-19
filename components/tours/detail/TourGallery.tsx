@@ -1,11 +1,19 @@
 import { TourImagePanel } from "@/components/tours/TourImagePanel";
+import { ImageManager } from "@/lib/images/server";
 import type { TourGalleryItem } from "@/types/tour";
 
 type TourGalleryProps = {
   items: TourGalleryItem[];
 };
 
-export function TourGallery({ items }: TourGalleryProps) {
+export async function TourGallery({ items }: TourGalleryProps) {
+  const resolvedItems = await Promise.all(
+    items.map(async (item) => ({
+      item,
+      image: await ImageManager.resolve(item.slotKey),
+    }))
+  );
+
   return (
     <section>
       <p className="mb-3 font-sans text-[0.7rem] font-medium uppercase tracking-[0.25em] text-terracotta">
@@ -16,14 +24,19 @@ export function TourGallery({ items }: TourGalleryProps) {
       </h2>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => (
+        {resolvedItems.map(({ item, image }, index) => (
           <TourImagePanel
             key={item.id}
-            variant={item.variant}
-            label={item.alt}
+            sources={image.sources}
+            alt={item.alt}
             className={`aspect-[4/3] ${
               index === 0 ? "sm:col-span-2 sm:row-span-1 sm:aspect-[2/1]" : ""
             }`}
+            sizes={
+              index === 0
+                ? "(max-width: 640px) 100vw, 66vw"
+                : "(max-width: 640px) 100vw, 33vw"
+            }
           />
         ))}
       </div>

@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { ImagePanel } from "@/components/home/ImagePanel";
 import { Container } from "@/components/shared/Container";
+import { ManagedPhoto } from "@/components/shared/ManagedPhoto";
+import { IMAGE_SLOTS } from "@/lib/images";
 
-export function HeroSection() {
+export async function HeroSection() {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-ink">
-      <ImagePanel
-        variant="dawn"
-        label="Silk Road at dawn — desert horizon with mountain silhouettes"
+      <ManagedPhoto
+        slot={IMAGE_SLOTS.HERO_DAWN}
         className="absolute inset-0"
+        priority
+        sizes="100vw"
       />
 
       <div

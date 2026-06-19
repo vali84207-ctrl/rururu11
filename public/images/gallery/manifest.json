@@ -1,0 +1,5 @@
+{
+  "category": "gallery",
+  "instructions": "General gallery uploads not tied to a specific slot. Files are named with timestamps on upload.",
+  "expected": []
+}

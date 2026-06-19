@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
-import { footerNav, siteConfig, silkRoadCorridor } from "@/lib/constants";
+import { footerNav, siteConfig } from "@/lib/constants";
+import { getActiveCorridor } from "@/lib/domain/services/countries";
 
-export function Footer() {
+export async function Footer() {
+  const corridor = await getActiveCorridor();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -58,7 +60,7 @@ export function Footer() {
             The Corridor
           </p>
           <p className="font-sans text-sm leading-loose text-sand/60">
-            {silkRoadCorridor.join(" · ")}
+            {corridor.join(" · ")}
           </p>
         </div>
 

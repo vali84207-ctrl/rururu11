@@ -1,0 +1,27 @@
+{
+  "category": "tours",
+  "instructions": "Tour hero and gallery photography. Hero: 2400×1600. Gallery: 1600×1200 JPG.",
+  "expected": [
+    { "file": "uzbekistan-essential-hero.jpg", "alt": "Registan Square at sunrise, Samarkand" },
+    { "file": "uzbekistan-essential-gallery-g1.jpg", "alt": "Registan Square tilework at dawn" },
+    { "file": "uzbekistan-essential-gallery-g2.jpg", "alt": "Shah-i-Zinda necropolis corridor" },
+    { "file": "uzbekistan-essential-gallery-g3.jpg", "alt": "Po-i-Kalyan minaret, Bukhara" },
+    { "file": "uzbekistan-essential-gallery-g4.jpg", "alt": "Itchan Kala walls at sunset, Khiva" },
+    { "file": "uzbekistan-essential-gallery-g5.jpg", "alt": "Siab Bazaar spices, Samarkand" },
+    { "file": "uzbekistan-essential-gallery-g6.jpg", "alt": "Merchant house courtyard, Bukhara" },
+    { "file": "pamir-highway-hero.jpg", "alt": "Pamir Highway above the clouds" },
+    { "file": "pamir-highway-gallery-g1.jpg", "alt": "Pamir Highway hairpin above Murghab" },
+    { "file": "pamir-highway-gallery-g2.jpg", "alt": "Karakul Lake reflection" },
+    { "file": "pamir-highway-gallery-g3.jpg", "alt": "Pamiri homestay interior" },
+    { "file": "pamir-highway-gallery-g4.jpg", "alt": "Wakhan Corridor panorama" },
+    { "file": "pamir-highway-gallery-g5.jpg", "alt": "Song-Kul yurt camp" },
+    { "file": "pamir-highway-gallery-g6.jpg", "alt": "Jayma Bazaar, Osh" },
+    { "file": "silk-road-crossing-hero.jpg", "alt": "Caravan route across the Silk Road corridor" },
+    { "file": "silk-road-crossing-gallery-g1.jpg", "alt": "Song-Kul yurt camp at dawn" },
+    { "file": "silk-road-crossing-gallery-g2.jpg", "alt": "Torugart Pass snow line" },
+    { "file": "silk-road-crossing-gallery-g3.jpg", "alt": "Kashgar Sunday livestock market" },
+    { "file": "silk-road-crossing-gallery-g4.jpg", "alt": "Atlas silk drying in Margilan" },
+    { "file": "silk-road-crossing-gallery-g5.jpg", "alt": "Registan Square, Samarkand" },
+    { "file": "silk-road-crossing-gallery-g6.jpg", "alt": "Khiva city walls at dusk" }
+  ]
+}

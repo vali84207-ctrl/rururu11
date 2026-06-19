@@ -1,0 +1,9 @@
+{
+  "category": "travelers",
+  "instructions": "Traveler portraits for reviews and testimonials. Recommended: 800×800 square JPG.",
+  "expected": [
+    { "file": "review-r1.jpg", "alt": "Traveler portrait — Sarah W." },
+    { "file": "review-r2.jpg", "alt": "Traveler portrait — James T." },
+    { "file": "review-r3.jpg", "alt": "Traveler portrait — Priya S." }
+  ]
+}

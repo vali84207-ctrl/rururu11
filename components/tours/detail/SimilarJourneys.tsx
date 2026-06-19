@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { TourImagePanel } from "@/components/tours/TourImagePanel";
+import { ImageManager } from "@/lib/images/server";
+import { tourHeroSlot } from "@/lib/images";
 import type { TourListItem } from "@/types/tour";
 
 type SimilarJourneysProps = {
   tours: TourListItem[];
 };
 
-export function SimilarJourneys({ tours }: SimilarJourneysProps) {
+export async function SimilarJourneys({ tours }: SimilarJourneysProps) {
   if (tours.length === 0) return null;
+
+  const resolvedTours = await Promise.all(
+    tours.map(async (tour) => ({
+      tour,
+      image: await ImageManager.resolve(tourHeroSlot(tour.slug)),
+    }))
+  );
 
   return (
     <section className="border-t border-border-subtle bg-parchment py-[clamp(4rem,10vw,7rem)]">
@@ -20,15 +29,16 @@ export function SimilarJourneys({ tours }: SimilarJourneysProps) {
         </h2>
 
         <div className="mt-10 grid gap-8 md:grid-cols-3">
-          {tours.map((tour) => (
+          {resolvedTours.map(({ tour, image }) => (
             <article
               key={tour.slug}
               className="group flex flex-col overflow-hidden border border-border bg-cream"
             >
               <TourImagePanel
-                variant={tour.heroVariant}
-                label={tour.title}
+                sources={image.sources}
+                alt={tour.title}
                 className="aspect-[16/10]"
+                sizes="(max-width: 768px) 100vw, 33vw"
               />
               <div className="flex flex-1 flex-col p-6">
                 <p className="font-sans text-xs uppercase tracking-[0.15em] text-ink-muted">

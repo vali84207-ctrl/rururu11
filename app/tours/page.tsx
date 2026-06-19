@@ -1,7 +1,7 @@
 import { Container } from "@/components/shared/Container";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { TourGrid } from "@/components/tours/TourGrid";
-import { seedTours } from "@/lib/data/seed";
+import { listPublishedTours } from "@/lib/domain/public";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -11,7 +11,9 @@ export const metadata = createPageMetadata({
   path: "/tours",
 });
 
-export default function ToursPage() {
+export default async function ToursPage() {
+  const tours = await listPublishedTours();
+
   return (
     <>
       <PageHeader
@@ -22,7 +24,7 @@ export default function ToursPage() {
 
       <section className="py-[var(--section-padding-y)]">
         <Container>
-          <TourGrid tours={seedTours} />
+          <TourGrid tours={tours} />
         </Container>
       </section>
     </>

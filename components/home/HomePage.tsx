@@ -12,25 +12,30 @@ import { QuickFacts } from "@/components/home/QuickFacts";
 import { RouteTimeline } from "@/components/home/RouteTimeline";
 import { StoriesFromTheRoad } from "@/components/home/StoriesFromTheRoad";
 import { TrustSection } from "@/components/home/TrustSection";
+import type { HomePageData } from "@/lib/domain/types";
 
-export function HomePage() {
+type HomePageProps = {
+  data: HomePageData;
+};
+
+export function HomePage({ data }: HomePageProps) {
   return (
     <>
-      <ConversionTopBar />
+      <ConversionTopBar contact={data.contact} />
       <HeroSection />
       <QuickFacts />
       <BookingCTA />
 
       <ExperienceCategories />
-      <RouteTimeline />
+      <RouteTimeline timeline={data.timeline} />
       <BookingCTA variant="warm" />
 
-      <FeaturedJourneys />
+      <FeaturedJourneys journeys={data.featuredJourneys} />
       <HowItWorks />
       <BookingCTA />
 
       <BuildYourJourney />
-      <StoriesFromTheRoad />
+      <StoriesFromTheRoad stories={data.stories} />
       <BookingCTA variant="warm" />
 
       <TrustSection />
@@ -38,7 +43,7 @@ export function HomePage() {
       <BookingCTA />
 
       <HomeFooter />
-      <FloatingActions />
+      <FloatingActions contact={data.contact} />
     </>
   );
 }

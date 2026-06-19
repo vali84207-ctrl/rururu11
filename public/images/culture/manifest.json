@@ -1,0 +1,14 @@
+{
+  "category": "culture",
+  "instructions": "Experience and category photography. Recommended: 1600×2000 portrait or 1600×1200 landscape JPG.",
+  "expected": [
+    { "file": "culture.jpg", "alt": "Pamiri homestay courtyard with tea service" },
+    { "file": "landscape.jpg", "alt": "Pamir Highway winding through mountain pass" },
+    { "file": "history.jpg", "alt": "Registan Square madrasa tilework at dawn" },
+    { "file": "craft.jpg", "alt": "Silk weaving workshop in the Fergana Valley" },
+    { "file": "cuisine.jpg", "alt": "Traditional pilaf prepared over open fire" },
+    { "file": "registan-at-dawn.jpg", "alt": "Empty Registan Square in early morning light" },
+    { "file": "pamiri-homestay.jpg", "alt": "Traditional Pamiri house interior" },
+    { "file": "silk-workshop.jpg", "alt": "Artisan weaving colorful atlas silk" }
+  ]
+}

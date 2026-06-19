@@ -1,52 +1,12 @@
 import Link from "next/link";
 import { Container } from "@/components/shared/Container";
+import type { TimelineEntry } from "@/lib/domain/types";
 
-const timeline = [
-  {
-    era: "200 BCE",
-    place: "Chang'an",
-    modern: "Xi'an, China",
-    story:
-      "The Han Dynasty opens the western frontier. Silk leaves China for the first time as diplomatic gift — and never stops moving.",
-  },
-  {
-    era: "1st century",
-    place: "Dunhuang",
-    modern: "Gansu, China",
-    story:
-      "Buddhist monks carve caves into desert cliffs. Merchants rest here between the Chinese heartland and the Taklamakan's emptiness.",
-  },
-  {
-    era: "8th century",
-    place: "Kashgar",
-    modern: "Xinjiang, China",
-    story:
-      "The Sunday bazaar becomes the last great trading crossroads before the Pamirs. Cultures meet here and refuse to separate.",
-  },
-  {
-    era: "14th century",
-    place: "Samarkand",
-    modern: "Uzbekistan",
-    story:
-      "Timur builds an empire and a city to match. The Registan square is born — still the most arresting public space on earth.",
-  },
-  {
-    era: "16th century",
-    place: "Isfahan",
-    modern: "Iran",
-    story:
-      "Safavid Persia makes Isfahan half the world. Caravanserais fill with merchants who have walked a thousand days to arrive.",
-  },
-  {
-    era: "Today",
-    place: "The full corridor",
-    modern: "7,000 km · still traveled",
-    story:
-      "The empires are gone. The road is not. Traders, pilgrims, and travelers still cross the same passes — and the silence between cities still hums.",
-  },
-];
+type RouteTimelineProps = {
+  timeline: TimelineEntry[];
+};
 
-export function RouteTimeline() {
+export function RouteTimeline({ timeline }: RouteTimelineProps) {
   return (
     <section className="overflow-hidden bg-indigo-deep py-[clamp(5rem,12vw,10rem)] text-cream">
       <Container>
@@ -75,7 +35,7 @@ export function RouteTimeline() {
           <ol className="flex flex-col gap-0">
             {timeline.map((point, index) => (
               <li
-                key={point.place}
+                key={point.id}
                 className="group grid gap-6 border-t border-sand/10 py-10 md:grid-cols-[7.5rem_1fr] md:gap-16 md:py-14"
               >
                 <div className="relative">

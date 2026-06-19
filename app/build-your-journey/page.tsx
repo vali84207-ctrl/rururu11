@@ -1,6 +1,10 @@
 import { JourneyBuilderPreview } from "@/components/journey/JourneyBuilderPreview";
 import { Container } from "@/components/shared/Container";
 import { PageHeader } from "@/components/shared/PageHeader";
+import {
+  getJourneyBuilderCountries,
+  getPublishedToursForBooking,
+} from "@/lib/domain/public";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -10,7 +14,10 @@ export const metadata = createPageMetadata({
   path: "/build-your-journey",
 });
 
-export default function BuildYourJourneyPage() {
+export default async function BuildYourJourneyPage() {
+  const countries = await getJourneyBuilderCountries();
+  const tours = await getPublishedToursForBooking();
+
   return (
     <>
       <PageHeader
@@ -42,7 +49,7 @@ export default function BuildYourJourneyPage() {
               </div>
             </div>
 
-            <JourneyBuilderPreview />
+            <JourneyBuilderPreview countries={countries} tours={tours} />
           </div>
         </Container>
       </section>

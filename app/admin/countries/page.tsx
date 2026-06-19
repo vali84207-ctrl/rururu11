@@ -1,3 +1,4 @@
+import { CountryToggle } from "@/components/admin/countries/CountryToggle";
 import { AdminButton } from "@/components/admin/shared/AdminButton";
 import { AdminCard } from "@/components/admin/shared/AdminCard";
 import { AdminPageHeader } from "@/components/admin/shared/AdminPageHeader";
@@ -26,15 +27,10 @@ export default async function AdminCountriesPage() {
                   {country.region} · {country.code}
                 </p>
               </div>
-              <span
-                className={`rounded px-2 py-0.5 font-sans text-[0.65rem] font-medium uppercase ${
-                  country.isActive
-                    ? "bg-[#dce8df] text-[#3d5c47]"
-                    : "bg-[#ebe4d8] text-[#8a8075]"
-                }`}
-              >
-                {country.isActive ? "Active" : "Inactive"}
-              </span>
+              <CountryToggle
+                countryId={country.id}
+                isActive={country.isActive}
+              />
             </div>
             <p className="mt-4 font-sans text-sm text-[var(--admin-muted)]">
               {country.tourCount} {country.tourCount === 1 ? "tour" : "tours"}

@@ -1,0 +1,9 @@
+{
+  "category": "countries",
+  "instructions": "Destination card photography. Recommended: 1600×1200 JPG.",
+  "expected": [
+    { "file": "samarkand.jpg", "alt": "Registan Square at sunrise, Samarkand" },
+    { "file": "bukhara.jpg", "alt": "Historic center of Bukhara with Po-i-Kalyan minaret" },
+    { "file": "kashgar.jpg", "alt": "Kashgar Old City alleyways" }
+  ]
+}

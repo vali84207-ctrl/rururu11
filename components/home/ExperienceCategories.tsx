@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ImagePanel } from "@/components/home/ImagePanel";
 import { Container } from "@/components/shared/Container";
+import { ManagedPhoto } from "@/components/shared/ManagedPhoto";
+import { cultureImages } from "@/lib/images";
 
 const categories = [
   {
@@ -9,7 +10,7 @@ const categories = [
     question: "What does it feel like to sit in a mahalla courtyard while your host pours tea?",
     description:
       "Pamiri homestays, Sufi music in Bukhara, Uyghur bread baked in tandoor pits — lived culture, not performances for tourists.",
-    variant: "homestay" as const,
+    imageSlot: cultureImages.culture,
     href: "/experiences",
   },
   {
@@ -18,7 +19,7 @@ const categories = [
     question: "Have you ever driven above the clouds for three straight days?",
     description:
       "The Pamir Highway, the Taklamakan's edge, the Fergana Valley at harvest — landscapes that rearrange how you see the world.",
-    variant: "mountain-pass" as const,
+    imageSlot: cultureImages.landscape,
     href: "/experiences",
   },
   {
@@ -27,7 +28,7 @@ const categories = [
     question: "What happens when you enter the Registan before anyone else arrives?",
     description:
       "Empires rose and fell along this corridor. The monuments remain — and at dawn, they still take your breath away.",
-    variant: "tilework" as const,
+    imageSlot: cultureImages.history,
     href: "/experiences",
   },
   {
@@ -36,7 +37,7 @@ const categories = [
     question: "Who still dyes silk by hand in the Fergana Valley?",
     description:
       "Atlas weaving, ceramic workshops, paper pressed in Samarkand — artisans working methods unchanged for centuries.",
-    variant: "bazaar" as const,
+    imageSlot: cultureImages.craft,
     href: "/experiences",
   },
   {
@@ -45,12 +46,12 @@ const categories = [
     question: "What does pilaf taste like when a grandmother makes it over an open fire?",
     description:
       "Lagman pulled by hand, apricots dried on rooftops, spices traded the same way caravans carried them — food as memory.",
-    variant: "oasis" as const,
+    imageSlot: cultureImages.cuisine,
     href: "/experiences",
   },
 ];
 
-export function ExperienceCategories() {
+export async function ExperienceCategories() {
   return (
     <section className="bg-cream py-[clamp(5rem,12vw,10rem)]">
       <Container>
@@ -81,10 +82,11 @@ export function ExperienceCategories() {
                   isReversed ? "md:[&>*:first-child]:order-2" : ""
                 }`}
               >
-                <ImagePanel
-                  variant={category.variant}
-                  label={category.title}
+                <ManagedPhoto
+                  slot={category.imageSlot}
+                  alt={category.title}
                   className="aspect-[4/5] w-full md:aspect-[3/4]"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
 
                 <div className="flex flex-col justify-center">

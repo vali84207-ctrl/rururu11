@@ -58,7 +58,7 @@ export type TourFAQ = {
 export type TourGalleryItem = {
   id: string;
   alt: string;
-  variant: TourImageVariant;
+  slotKey: string;
 };
 
 export type TourDetail = {

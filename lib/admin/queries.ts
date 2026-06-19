@@ -1,128 +1,94 @@
 import {
-  adminBookings,
-  adminCalendar,
-  adminCountries,
-  adminGallery,
-  adminMessages,
-  adminSettings,
-  adminStories,
-  adminTours,
-  adminTravelers,
-} from "@/lib/admin/data";
-import type {
-  AdminBooking,
-  AdminCountry,
-  AdminMessage,
-  AdminSettings,
-  AdminStory,
-  AdminTour,
-  AdminTraveler,
-  CalendarEntry,
-  DashboardData,
-  GalleryItem,
-} from "@/types/admin";
+  getDashboardData as getDashboard,
+  getBookingById,
+  getSettings,
+  getTourById,
+  getTravelerById,
+  listAllToursAdmin,
+  listBookings,
+  listCalendarEntries,
+  listCountries,
+  listGalleryItems,
+  listMediaAssets,
+
+  listMessages,
+  listStoriesAdmin,
+  listTravelers,
+} from "@/lib/domain/admin";
+import {
+  hydrateMediaFromDisk,
+  listMediaSlotStatuses,
+} from "@/lib/domain/services/media";
+import { ImageManager } from "@/lib/images/server";
 
 /**
- * Supabase-ready query layer.
- * Replace implementations with createServerClient() calls.
+ * Admin queries — delegates to domain layer.
  */
 
-export async function getDashboardData(): Promise<DashboardData> {
-  const newRequests = adminBookings.filter((b) => b.status === "new").length;
-  const upcomingTours = adminCalendar.filter(
-    (c) => !c.isClosed && new Date(c.date) > new Date()
-  ).length;
-  const activeTravelers = adminBookings.filter((b) =>
-    ["contacted", "negotiating", "confirmed"].includes(b.status)
-  ).length;
+export async function getDashboardData() {
+  return getDashboard();
+}
 
-  const tourBookingCounts = adminTours.map((tour) => ({
-    title: tour.title,
-    slug: tour.slug,
-    bookings: adminBookings.filter((b) => b.tourId === tour.id).length,
-  }));
-  tourBookingCounts.sort((a, b) => b.bookings - a.bookings);
+export async function getTourSlugs() {
+  const tours = await listAllToursAdmin();
+  return tours.map((t) => t.slug);
+}
+
+export async function getTourBySlug(slug: string) {
+  const tours = await listAllToursAdmin();
+  return tours.find((t) => t.slug === slug) ?? null;
+}
+
+export async function getSimilarTours(slug: string, limit = 3) {
+  const tours = await listAllToursAdmin();
+  const tour = tours.find((t) => t.slug === slug);
+  if (!tour) return [];
+  return tours.filter((t) => t.slug !== slug).slice(0, limit);
+}
+
+export async function getMediaPageData() {
+  await hydrateMediaFromDisk();
+
+  const assets = listMediaAssets();
+  const slots = await listMediaSlotStatuses();
+
+  const resolvedEntries = await Promise.all(
+    assets.map(async (asset) => {
+      if (asset.slotKey) {
+        const resolved = await ImageManager.resolve(asset.slotKey);
+        return [asset.id, resolved.sources] as const;
+      }
+
+      const sources: string[] = [];
+      if (await ImageManager.localFileExists(asset.filepath)) {
+        sources.push(asset.filepath);
+      }
+      if (asset.externalUrl) {
+        sources.push(asset.externalUrl);
+      }
+
+      return [asset.id, sources] as const;
+    })
+  );
 
   return {
-    newRequests,
-    upcomingTours,
-    activeTravelers,
-    countries: adminCountries.filter((c) => c.isActive).length,
-    revenuePlaceholder: "$48,200",
-    popularJourneys: tourBookingCounts.slice(0, 3),
-    recentBookings: [...adminBookings]
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .slice(0, 5),
-    recentMessages: [...adminMessages]
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      .slice(0, 5),
+    assets,
+    slots,
+    resolvedSources: Object.fromEntries(resolvedEntries),
   };
 }
 
-export async function getTours(): Promise<AdminTour[]> {
-  return [...adminTours].sort((a, b) =>
-    b.updatedAt.localeCompare(a.updatedAt)
-  );
-}
-
-export async function getTourById(id: string): Promise<AdminTour | null> {
-  return adminTours.find((t) => t.id === id) ?? null;
-}
-
-export async function getBookings(): Promise<AdminBooking[]> {
-  return [...adminBookings].sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt)
-  );
-}
-
-export async function getBookingById(id: string): Promise<AdminBooking | null> {
-  return adminBookings.find((b) => b.id === id) ?? null;
-}
-
-export async function getTravelers(): Promise<AdminTraveler[]> {
-  return [...adminTravelers].sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt)
-  );
-}
-
-export async function getTravelerById(
-  id: string
-): Promise<AdminTraveler | null> {
-  return adminTravelers.find((t) => t.id === id) ?? null;
-}
-
-export async function getCalendarEntries(): Promise<CalendarEntry[]> {
-  return [...adminCalendar].sort((a, b) => a.date.localeCompare(b.date));
-}
-
-export async function getCountries(): Promise<AdminCountry[]> {
-  return [...adminCountries].sort((a, b) => a.name.localeCompare(b.name));
-}
-
-export async function getStories(): Promise<AdminStory[]> {
-  return [...adminStories].sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt)
-  );
-}
-
-export async function getGalleryItems(): Promise<GalleryItem[]> {
-  return [...adminGallery].sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt)
-  );
-}
-
-export async function getMessages(): Promise<AdminMessage[]> {
-  return [...adminMessages].sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt)
-  );
-}
-
-export async function getMessageById(
-  id: string
-): Promise<AdminMessage | null> {
-  return adminMessages.find((m) => m.id === id) ?? null;
-}
-
-export async function getSettings(): Promise<AdminSettings> {
-  return { ...adminSettings };
-}
+export {
+  getTourById,
+  listAllToursAdmin as getTours,
+  getBookingById,
+  listBookings as getBookings,
+  getTravelerById,
+  listTravelers as getTravelers,
+  listCalendarEntries as getCalendarEntries,
+  listCountries as getCountries,
+  listStoriesAdmin as getStories,
+  listGalleryItems as getGalleryItems,
+  listMessages as getMessages,
+  getSettings,
+};

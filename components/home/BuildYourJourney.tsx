@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ImagePanel } from "@/components/home/ImagePanel";
 import { Container } from "@/components/shared/Container";
+import { ManagedPhoto } from "@/components/shared/ManagedPhoto";
+import { IMAGE_SLOTS } from "@/lib/images";
 
 const steps = [
   {
@@ -23,13 +24,13 @@ const steps = [
   },
 ];
 
-export function BuildYourJourney() {
+export async function BuildYourJourney() {
   return (
     <section className="relative overflow-hidden bg-ink text-cream">
-      <ImagePanel
-        variant="desert-dusk"
-        label="Desert caravan route at dusk"
+      <ManagedPhoto
+        slot={IMAGE_SLOTS.HERO_BUILD_JOURNEY}
         className="absolute inset-0 opacity-40"
+        sizes="100vw"
       />
       <div
         aria-hidden

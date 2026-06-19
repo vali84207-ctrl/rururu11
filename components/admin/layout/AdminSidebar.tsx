@@ -11,7 +11,7 @@ const nav = [
   { label: "Calendar", href: "/admin/calendar", icon: "▣" },
   { label: "Countries", href: "/admin/countries", icon: "◉" },
   { label: "Stories", href: "/admin/stories", icon: "◫" },
-  { label: "Gallery", href: "/admin/gallery", icon: "▦" },
+  { label: "Media", href: "/admin/media", icon: "▦" },
   { label: "Messages", href: "/admin/messages", icon: "◌" },
   { label: "Settings", href: "/admin/settings", icon: "◆" },
 ];

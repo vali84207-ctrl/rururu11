@@ -1,6 +1,6 @@
 import { Container } from "@/components/shared/Container";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { seedStories } from "@/lib/data/seed";
+import { listPublishedStories } from "@/lib/domain/public";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
@@ -11,7 +11,9 @@ export const metadata = createPageMetadata({
   path: "/stories",
 });
 
-export default function StoriesPage() {
+export default async function StoriesPage() {
+  const stories = await listPublishedStories();
+
   return (
     <>
       <PageHeader
@@ -23,7 +25,7 @@ export default function StoriesPage() {
       <section className="py-[var(--section-padding-y)]">
         <Container size="narrow">
           <div className="flex flex-col gap-12">
-            {seedStories.map((story) => (
+            {stories.map((story) => (
               <article
                 key={story.id}
                 className="group border-b border-border-subtle pb-12 last:border-0"

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ManagedPhoto } from "@/components/shared/ManagedPhoto";
+import { tourHeroSlot } from "@/lib/images";
 import type { Tour } from "@/types";
 
 type TourCardProps = {
@@ -11,10 +13,15 @@ const difficultyLabels: Record<Tour["difficulty"], string> = {
   adventurous: "Adventurous",
 };
 
-export function TourCard({ tour }: TourCardProps) {
+export async function TourCard({ tour }: TourCardProps) {
   return (
     <article className="group flex flex-col border border-border bg-cream transition-colors hover:border-terracotta/40">
-      <div className="aspect-[16/10] bg-gradient-to-br from-sand to-parchment" aria-hidden />
+      <ManagedPhoto
+        slot={tourHeroSlot(tour.slug)}
+        alt={tour.imageAlt}
+        className="aspect-[16/10]"
+        sizes="(max-width: 768px) 100vw, 33vw"
+      />
       <div className="flex flex-1 flex-col p-6 md:p-8">
         <div className="mb-3 flex items-center gap-3 font-sans text-xs uppercase tracking-[0.15em] text-ink-muted">
           <span>

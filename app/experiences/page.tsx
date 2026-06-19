@@ -1,6 +1,6 @@
 import { Container } from "@/components/shared/Container";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { seedExperiences } from "@/lib/data/seed";
+import { listExperiences } from "@/lib/domain/public";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
@@ -19,7 +19,9 @@ export const metadata = createPageMetadata({
   path: "/experiences",
 });
 
-export default function ExperiencesPage() {
+export default async function ExperiencesPage() {
+  const experiences = await listExperiences();
+
   return (
     <>
       <PageHeader
@@ -31,7 +33,7 @@ export default function ExperiencesPage() {
       <section className="py-[var(--section-padding-y)]">
         <Container>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {seedExperiences.map((experience) => (
+            {experiences.map((experience) => (
               <article
                 key={experience.id}
                 className="group border border-border bg-cream p-6 md:p-8"

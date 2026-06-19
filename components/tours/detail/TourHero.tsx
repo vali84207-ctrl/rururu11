@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { TourImagePanel } from "@/components/tours/TourImagePanel";
 import { Container } from "@/components/shared/Container";
+import { ManagedPhoto } from "@/components/shared/ManagedPhoto";
+import { tourHeroSlot } from "@/lib/images";
 import type { TourDetail } from "@/types/tour";
 
 type TourHeroProps = {
   tour: TourDetail;
 };
 
-export function TourHero({ tour }: TourHeroProps) {
+export async function TourHero({ tour }: TourHeroProps) {
   const facts = [
     { label: "Countries", value: tour.countries.join(" · ") },
     {
@@ -24,10 +25,12 @@ export function TourHero({ tour }: TourHeroProps) {
 
   return (
     <section className="relative min-h-[70vh] overflow-hidden bg-ink md:min-h-[75vh]">
-      <TourImagePanel
-        variant={tour.heroVariant}
-        label={tour.imageAlt}
+      <ManagedPhoto
+        slot={tourHeroSlot(tour.slug)}
+        alt={tour.imageAlt}
         className="absolute inset-0"
+        priority
+        sizes="100vw"
       />
       <div
         aria-hidden

@@ -1,0 +1,9 @@
+{
+  "category": "hero",
+  "instructions": "Add high-resolution landscape photography. Recommended: 2400×1600 JPG, sRGB, compressed for web.",
+  "expected": [
+    { "file": "dawn.jpg", "alt": "Silk Road at dawn — desert horizon with mountain silhouettes" },
+    { "file": "desert-dusk.jpg", "alt": "Desert caravan route at dusk" },
+    { "file": "build-your-journey.jpg", "alt": "Traveler planning a custom Silk Road route" }
+  ]
+}

@@ -1,53 +1,11 @@
 import Link from "next/link";
-import { ImagePanel } from "@/components/home/ImagePanel";
 import { Container } from "@/components/shared/Container";
+import { Photo } from "@/components/shared/Photo";
+import type { FeaturedJourney } from "@/lib/domain/types";
 
-const journeys = [
-  {
-    slug: "uzbekistan-essential",
-    title: "Uzbekistan Essential",
-    subtitle: "Samarkand · Bukhara · Khiva",
-    duration: "12 days",
-    countries: "Uzbekistan",
-    season: "Mar – Nov",
-    groupSize: "Max 8",
-    price: "From $2,450",
-    pullQuote:
-      "The first trip that makes people cancel their return flight and book another week.",
-    description:
-      "High-speed rail between cities. Dawn at the Registan. Afternoons lost in mahallas nobody puts on maps. The introduction that ruins you for ordinary travel.",
-    variant: "tilework" as const,
-  },
-  {
-    slug: "pamir-highway",
-    title: "The Pamir Highway",
-    subtitle: "Dushanbe to Osh · the Roof of the World",
-    duration: "14 days",
-    countries: "Tajikistan · Kyrgyzstan",
-    season: "Jun – Sep",
-    groupSize: "Max 6",
-    price: "From $3,200",
-    pullQuote:
-      "You will remember the homestay in Murghab more than any monument.",
-    description:
-      "Overland through Gorno-Badakhshan. Homestays above 3,600 meters. Border crossings that feel like crossing into another century. Not comfortable. Unforgettable.",
-    variant: "mountain-pass" as const,
-  },
-  {
-    slug: "silk-road-crossing",
-    title: "The Full Crossing",
-    subtitle: "Kyrgyzstan · China · Uzbekistan",
-    duration: "21 days",
-    countries: "3 countries",
-    season: "May – Oct",
-    groupSize: "Max 8",
-    price: "From $4,800",
-    pullQuote: "Three countries. One road. Zero regrets.",
-    description:
-      "For travelers who want the whole arc — yurt camps on Song-Kul, Kashgar's Sunday market, then west through the Fergana Valley into tilework and tea.",
-    variant: "caravan" as const,
-  },
-];
+type FeaturedJourneysProps = {
+  journeys: FeaturedJourney[];
+};
 
 function JourneyFacts({
   duration,
@@ -86,7 +44,7 @@ function JourneyFacts({
   );
 }
 
-export function FeaturedJourneys() {
+export function FeaturedJourneys({ journeys }: FeaturedJourneysProps) {
   return (
     <section className="bg-parchment py-[clamp(5rem,12vw,10rem)]">
       <Container>
@@ -116,12 +74,13 @@ export function FeaturedJourneys() {
               key={journey.slug}
               className="group grid gap-0 overflow-hidden border border-border bg-cream md:grid-cols-[1.1fr_1fr]"
             >
-              <ImagePanel
-                variant={journey.variant}
-                label={journey.title}
+              <Photo
+                sources={journey.imageSources}
+                alt={journey.imageAlt}
                 className={`aspect-[16/10] md:aspect-auto md:min-h-[28rem] ${
                   index % 2 === 1 ? "md:order-2" : ""
                 }`}
+                sizes="(max-width: 768px) 100vw, 55vw"
               />
 
               <div className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
@@ -151,7 +110,7 @@ export function FeaturedJourneys() {
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <Link
-                    href="/contact"
+                    href={`/contact?inquiry=tour&tour=${journey.slug}`}
                     className="inline-flex items-center justify-center bg-terracotta px-6 py-3 font-sans text-sm font-medium tracking-wide text-cream transition-colors hover:bg-terracotta-deep"
                   >
                     Request this journey

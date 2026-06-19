@@ -1,24 +1,51 @@
 "use server";
 
+import {
+  createTour as domainCreateTour,
+  deleteTour as domainDeleteTour,
+  duplicateTour as domainDuplicateTour,
+  updateTour as domainUpdateTour,
+  updateTourStatus as domainUpdateTourStatus,
+  updateBookingStatus as domainUpdateBookingStatus,
+  updateSettings as domainUpdateSettings,
+  updateMessageStatus as domainUpdateMessageStatus,
+} from "@/lib/domain/admin";
 import { revalidatePath } from "next/cache";
 import type { BookingStatus, TourFormData, TourStatus } from "@/types/admin";
 
 type ActionResult = { success: boolean; message: string; id?: string };
 
-/**
- * Supabase-ready server actions.
- * Replace bodies with supabase.from(...).insert/update/delete calls.
- */
-
-export async function createTour(
-  data: TourFormData
-): Promise<ActionResult> {
-  void data;
+function revalidateTourSurfaces() {
+  revalidatePath("/");
+  revalidatePath("/tours");
+  revalidatePath("/tours/[slug]", "page");
+  revalidatePath("/build-your-journey");
+  revalidatePath("/destinations");
+  revalidatePath("/contact");
   revalidatePath("/admin/tours");
+  revalidatePath("/admin/calendar");
+}
+
+function revalidateCountrySurfaces() {
+  revalidatePath("/");
+  revalidatePath("/destinations");
+  revalidatePath("/build-your-journey");
+  revalidatePath("/admin/countries");
+}
+
+function revalidateSettingsSurfaces() {
+  revalidatePath("/");
+  revalidatePath("/contact");
+  revalidatePath("/admin/settings");
+}
+
+export async function createTour(data: TourFormData): Promise<ActionResult> {
+  const tour = domainCreateTour(data);
+  revalidateTourSurfaces();
   return {
     success: true,
-    message: "Tour created. Connect Supabase to persist.",
-    id: "tour-new",
+    message: "Tour created and synced across the site.",
+    id: tour.id,
   };
 }
 
@@ -26,26 +53,25 @@ export async function updateTour(
   id: string,
   data: TourFormData
 ): Promise<ActionResult> {
-  void id;
-  void data;
-  revalidatePath("/admin/tours");
+  domainUpdateTour(id, data);
+  revalidateTourSurfaces();
   revalidatePath(`/admin/tours/${id}`);
-  return { success: true, message: "Tour updated. Connect Supabase to persist." };
+  return { success: true, message: "Tour updated across all surfaces." };
 }
 
 export async function deleteTour(id: string): Promise<ActionResult> {
-  void id;
-  revalidatePath("/admin/tours");
-  return { success: true, message: "Tour deleted. Connect Supabase to persist." };
+  domainDeleteTour(id);
+  revalidateTourSurfaces();
+  return { success: true, message: "Tour removed from catalog." };
 }
 
 export async function duplicateTour(id: string): Promise<ActionResult> {
-  void id;
-  revalidatePath("/admin/tours");
+  const copy = domainDuplicateTour(id);
+  revalidateTourSurfaces();
   return {
     success: true,
-    message: "Tour duplicated. Connect Supabase to persist.",
-    id: "tour-copy",
+    message: "Tour duplicated as draft.",
+    id: copy?.id,
   };
 }
 
@@ -53,8 +79,8 @@ export async function updateTourStatus(
   id: string,
   status: TourStatus
 ): Promise<ActionResult> {
-  void id;
-  revalidatePath("/admin/tours");
+  domainUpdateTourStatus(id, status);
+  revalidateTourSurfaces();
   return { success: true, message: `Tour marked as ${status}.` };
 }
 
@@ -62,6 +88,7 @@ export async function updateBookingStatus(
   id: string,
   status: BookingStatus
 ): Promise<ActionResult> {
+  domainUpdateBookingStatus(id, status);
   revalidatePath("/admin/bookings");
   revalidatePath(`/admin/bookings/${id}`);
   return { success: true, message: `Booking updated to ${status}.` };
@@ -70,23 +97,32 @@ export async function updateBookingStatus(
 export async function updateSettings(
   data: Record<string, string | string[]>
 ): Promise<ActionResult> {
-  void data;
-  revalidatePath("/admin/settings");
-  return { success: true, message: "Settings saved. Connect Supabase to persist." };
+  domainUpdateSettings(data as Parameters<typeof domainUpdateSettings>[0]);
+  revalidateSettingsSurfaces();
+  return { success: true, message: "Settings synced globally." };
 }
 
 export async function deleteGalleryItem(id: string): Promise<ActionResult> {
   void id;
-  revalidatePath("/admin/gallery");
-  return { success: true, message: "Image removed. Connect Supabase to persist." };
+  revalidatePath("/admin/media");
+  return {
+    success: true,
+    message: "Use the Media workspace to delete local image files.",
+  };
 }
 
 export async function updateMessageStatus(
   id: string,
   status: string
 ): Promise<ActionResult> {
-  void id;
-  void status;
+  domainUpdateMessageStatus(id, status);
   revalidatePath("/admin/messages");
   return { success: true, message: "Message updated." };
+}
+
+export async function toggleCountryActive(id: string): Promise<ActionResult> {
+  const { toggleCountryActive: toggle } = await import("@/lib/domain/admin");
+  toggle(id);
+  revalidateCountrySurfaces();
+  return { success: true, message: "Country status synced across the site." };
 }

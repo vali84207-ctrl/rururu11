@@ -1,53 +1,37 @@
-import { tourDetails } from "@/lib/tours/data";
-import type { TourDetail, TourListItem } from "@/types/tour";
+import { getSimilarTourItems } from "@/lib/domain/services/tours";
+import {
+  getTourBySlug as getBySlug,
+  getTourSlugs as getSlugs,
+} from "@/lib/domain/public";
+import type { TourListItem } from "@/types/tour";
 
 /**
- * Supabase-ready query layer.
- * Replace implementations with createServerClient() calls when backend connects.
+ * Public tour queries — delegates to domain layer.
  */
 
 export async function getTourSlugs(): Promise<string[]> {
-  return tourDetails.map((tour) => tour.slug);
+  return getSlugs();
 }
 
-export async function getTourBySlug(
-  slug: string
-): Promise<TourDetail | null> {
-  return tourDetails.find((tour) => tour.slug === slug) ?? null;
+export async function getTourBySlug(slug: string) {
+  return getBySlug(slug);
 }
 
 export async function getSimilarTours(
   slug: string,
   limit = 3
 ): Promise<TourListItem[]> {
-  const tour = await getTourBySlug(slug);
-  if (!tour) return [];
-
-  const prioritized = tour.similarSlugs.filter((s) => s !== slug);
-  const fallback = tourDetails
-    .map((t) => t.slug)
-    .filter((s) => s !== slug && !prioritized.includes(s));
-
-  const slugs = [...prioritized, ...fallback].slice(0, limit);
-
-  return slugs
-    .map((s) => tourDetails.find((t) => t.slug === s))
-    .filter((t): t is TourDetail => t !== undefined)
-    .map(toListItem);
-}
-
-function toListItem(tour: TourDetail): TourListItem {
-  return {
-    id: tour.id,
-    slug: tour.slug,
-    title: tour.title,
-    subtitle: tour.subtitle,
-    summary: tour.summary,
-    countries: tour.countries,
-    duration: tour.duration,
-    season: tour.season,
-    groupSize: tour.groupSize,
-    price: tour.price,
-    heroVariant: tour.heroVariant,
-  };
+  return getSimilarTourItems(slug, limit).map((t) => ({
+    id: t.id,
+    slug: t.slug,
+    title: t.title,
+    subtitle: t.subtitle,
+    summary: t.summary,
+    countries: t.countries,
+    duration: t.duration,
+    season: t.season,
+    groupSize: t.groupSize,
+    price: t.price,
+    heroVariant: t.heroVariant,
+  }));
 }

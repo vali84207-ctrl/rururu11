@@ -41,7 +41,7 @@ export const adminTours: AdminTour[] = [
     ],
     included: ["11 nights accommodation", "Licensed guides", "Rail tickets", "Entrance fees"],
     excluded: ["International flights", "Visa fees", "Travel insurance"],
-    images: ["/admin/placeholder-uzbekistan-1.jpg"],
+    images: ["tours.uzbekistan-essential.hero"],
     videos: [],
     status: "published",
     createdAt: "2025-01-15T10:00:00Z",
@@ -65,7 +65,7 @@ export const adminTours: AdminTour[] = [
     ],
     included: ["13 nights accommodation", "Private 4x4", "GBAO permit", "Border assistance"],
     excluded: ["International flights", "Altitude insurance", "Most meals"],
-    images: ["/admin/placeholder-pamir-1.jpg"],
+    images: ["tours.pamir-highway.hero"],
     videos: [],
     status: "published",
     createdAt: "2025-02-10T10:00:00Z",
@@ -249,10 +249,10 @@ export const adminStories: AdminStory[] = [
 ];
 
 export const adminGallery: GalleryItem[] = [
-  { id: "gal-1", title: "Registan at dawn", alt: "Registan Square sunrise", tourId: "tour-1", tourTitle: "Uzbekistan Essential", url: "/admin/gallery/registan.jpg", createdAt: "2026-01-05T10:00:00Z" },
-  { id: "gal-2", title: "Pamir Highway pass", alt: "Mountain pass above Murghab", tourId: "tour-2", tourTitle: "The Pamir Highway", url: "/admin/gallery/pamir.jpg", createdAt: "2026-01-10T10:00:00Z" },
-  { id: "gal-3", title: "Kashgar bazaar", alt: "Sunday livestock market", tourId: "tour-3", tourTitle: "The Full Crossing", url: "/admin/gallery/kashgar.jpg", createdAt: "2026-02-01T10:00:00Z" },
-  { id: "gal-4", title: "Bukhara minaret", alt: "Po-i-Kalyan at dusk", tourId: "tour-1", tourTitle: "Uzbekistan Essential", url: "/admin/gallery/bukhara.jpg", createdAt: "2026-02-15T10:00:00Z" },
+  { id: "gal-1", title: "Registan at dawn", alt: "Registan Square sunrise", tourId: "tour-1", tourTitle: "Uzbekistan Essential", slotKey: "tours.uzbekistan-essential.gallery.g1", createdAt: "2026-01-05T10:00:00Z" },
+  { id: "gal-2", title: "Pamir Highway pass", alt: "Mountain pass above Murghab", tourId: "tour-2", tourTitle: "The Pamir Highway", slotKey: "tours.pamir-highway.gallery.g1", createdAt: "2026-01-10T10:00:00Z" },
+  { id: "gal-3", title: "Kashgar bazaar", alt: "Sunday livestock market", tourId: "tour-3", tourTitle: "The Full Crossing", slotKey: "tours.silk-road-crossing.gallery.g3", createdAt: "2026-02-01T10:00:00Z" },
+  { id: "gal-4", title: "Bukhara minaret", alt: "Po-i-Kalyan at dusk", tourId: "tour-1", tourTitle: "Uzbekistan Essential", slotKey: "tours.uzbekistan-essential.gallery.g3", createdAt: "2026-02-15T10:00:00Z" },
 ];
 
 export const adminMessages: AdminMessage[] = [

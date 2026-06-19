@@ -1,6 +1,8 @@
 import { Container } from "@/components/shared/Container";
+import { ManagedPhoto } from "@/components/shared/ManagedPhoto";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { seedDestinations } from "@/lib/data/seed";
+import { getActiveDestinations } from "@/lib/domain/public";
+import { countrySlot } from "@/lib/images";
 import { createPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
@@ -11,7 +13,9 @@ export const metadata = createPageMetadata({
   path: "/destinations",
 });
 
-export default function DestinationsPage() {
+export default async function DestinationsPage() {
+  const destinations = await getActiveDestinations();
+
   return (
     <>
       <PageHeader
@@ -23,14 +27,16 @@ export default function DestinationsPage() {
       <section className="py-[var(--section-padding-y)]">
         <Container>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {seedDestinations.map((destination) => (
+            {destinations.map((destination) => (
               <article
                 key={destination.id}
                 className="group flex flex-col border border-border bg-cream"
               >
-                <div
-                  className="aspect-[4/3] bg-gradient-to-br from-indigo/20 to-sand"
-                  aria-hidden
+                <ManagedPhoto
+                  slot={countrySlot(destination.slug)}
+                  alt={destination.imageAlt}
+                  className="aspect-[4/3]"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
                 <div className="flex flex-1 flex-col p-6 md:p-8">
                   <p className="font-sans text-xs uppercase tracking-[0.15em] text-terracotta">

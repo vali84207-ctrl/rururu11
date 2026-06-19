@@ -104,7 +104,7 @@ export type GalleryItem = {
   alt: string;
   tourId: string | null;
   tourTitle: string | null;
-  url: string;
+  slotKey: string;
   createdAt: string;
 };
 

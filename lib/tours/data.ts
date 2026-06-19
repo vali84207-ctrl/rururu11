@@ -1,4 +1,9 @@
+import { tourGallerySlot } from "@/lib/images";
 import type { TourDetail } from "@/types/tour";
+
+const uzGallery = "uzbekistan-essential";
+const pamirGallery = "pamir-highway";
+const crossingGallery = "silk-road-crossing";
 
 export const tourDetails: TourDetail[] = [
   {
@@ -144,12 +149,12 @@ export const tourDetails: TourDetail[] = [
       "Personal expenses and tips",
     ],
     gallery: [
-      { id: "g1", alt: "Registan Square tilework at dawn", variant: "dawn" },
-      { id: "g2", alt: "Shah-i-Zinda necropolis corridor", variant: "tilework" },
-      { id: "g3", alt: "Po-i-Kalyan minaret, Bukhara", variant: "tilework" },
-      { id: "g4", alt: "Itchan Kala walls at sunset, Khiva", variant: "desert-dusk" },
-      { id: "g5", alt: "Siab Bazaar spices, Samarkand", variant: "bazaar" },
-      { id: "g6", alt: "Merchant house courtyard, Bukhara", variant: "homestay" },
+      { id: "g1", alt: "Registan Square tilework at dawn", slotKey: tourGallerySlot(uzGallery, "g1") },
+      { id: "g2", alt: "Shah-i-Zinda necropolis corridor", slotKey: tourGallerySlot(uzGallery, "g2") },
+      { id: "g3", alt: "Po-i-Kalyan minaret, Bukhara", slotKey: tourGallerySlot(uzGallery, "g3") },
+      { id: "g4", alt: "Itchan Kala walls at sunset, Khiva", slotKey: tourGallerySlot(uzGallery, "g4") },
+      { id: "g5", alt: "Siab Bazaar spices, Samarkand", slotKey: tourGallerySlot(uzGallery, "g5") },
+      { id: "g6", alt: "Merchant house courtyard, Bukhara", slotKey: tourGallerySlot(uzGallery, "g6") },
     ],
     reviews: [
       {
@@ -358,12 +363,12 @@ export const tourDetails: TourDetail[] = [
       "Personal gear for cold nights",
     ],
     gallery: [
-      { id: "g1", alt: "Pamir Highway hairpin above Murghab", variant: "mountain-pass" },
-      { id: "g2", alt: "Karakul Lake reflection", variant: "mountain-pass" },
-      { id: "g3", alt: "Pamiri homestay interior", variant: "homestay" },
-      { id: "g4", alt: "Wakhan Corridor panorama", variant: "mountain-pass" },
-      { id: "g5", alt: "Song-Kul yurt camp", variant: "oasis" },
-      { id: "g6", alt: "Jayma Bazaar, Osh", variant: "bazaar" },
+      { id: "g1", alt: "Pamir Highway hairpin above Murghab", slotKey: tourGallerySlot(pamirGallery, "g1") },
+      { id: "g2", alt: "Karakul Lake reflection", slotKey: tourGallerySlot(pamirGallery, "g2") },
+      { id: "g3", alt: "Pamiri homestay interior", slotKey: tourGallerySlot(pamirGallery, "g3") },
+      { id: "g4", alt: "Wakhan Corridor panorama", slotKey: tourGallerySlot(pamirGallery, "g4") },
+      { id: "g5", alt: "Song-Kul yurt camp", slotKey: tourGallerySlot(pamirGallery, "g5") },
+      { id: "g6", alt: "Jayma Bazaar, Osh", slotKey: tourGallerySlot(pamirGallery, "g6") },
     ],
     reviews: [
       {
@@ -610,12 +615,12 @@ export const tourDetails: TourDetail[] = [
       "Tips for guides and drivers",
     ],
     gallery: [
-      { id: "g1", alt: "Song-Kul yurt camp at dawn", variant: "dawn" },
-      { id: "g2", alt: "Torugart Pass snow line", variant: "mountain-pass" },
-      { id: "g3", alt: "Kashgar Sunday livestock market", variant: "bazaar" },
-      { id: "g4", alt: "Atlas silk drying in Margilan", variant: "caravan" },
-      { id: "g5", alt: "Registan Square, Samarkand", variant: "tilework" },
-      { id: "g6", alt: "Khiva city walls at dusk", variant: "desert-dusk" },
+      { id: "g1", alt: "Song-Kul yurt camp at dawn", slotKey: tourGallerySlot(crossingGallery, "g1") },
+      { id: "g2", alt: "Torugart Pass snow line", slotKey: tourGallerySlot(crossingGallery, "g2") },
+      { id: "g3", alt: "Kashgar Sunday livestock market", slotKey: tourGallerySlot(crossingGallery, "g3") },
+      { id: "g4", alt: "Atlas silk drying in Margilan", slotKey: tourGallerySlot(crossingGallery, "g4") },
+      { id: "g5", alt: "Registan Square, Samarkand", slotKey: tourGallerySlot(crossingGallery, "g5") },
+      { id: "g6", alt: "Khiva city walls at dusk", slotKey: tourGallerySlot(crossingGallery, "g6") },
     ],
     reviews: [
       {
