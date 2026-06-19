@@ -6,7 +6,6 @@ import {
   updateMediaAlt,
   upsertMediaForSlot,
 } from "@/lib/domain/services/media";
-import { optimizeImage } from "@/lib/images/optimize";
 import { buildFilepath, getSlot } from "@/lib/images/slots";
 import {
   deleteLocalImage,
@@ -28,6 +27,12 @@ function revalidateMediaSurfaces() {
   revalidatePath("/admin/gallery");
 }
 
+function extensionFromMime(type: string): string {
+  if (type === "image/png") return "png";
+  if (type === "image/webp") return "webp";
+  return "jpg";
+}
+
 export async function POST(request: Request) {
   await hydrateMediaFromDisk();
 
@@ -36,7 +41,6 @@ export async function POST(request: Request) {
   const category = formData.get("category") as MediaCategory;
   const alt = (formData.get("alt") as string) ?? "";
   const slotKey = (formData.get("slotKey") as string) || undefined;
-  const externalUrl = (formData.get("externalUrl") as string) || undefined;
   const replaceId = (formData.get("replaceId") as string) || undefined;
 
   if (!(file instanceof File)) {
@@ -50,7 +54,6 @@ export async function POST(request: Request) {
 
   try {
     const buffer = Buffer.from(await file.arrayBuffer());
-    const optimized = await optimizeImage(buffer);
 
     let filename: string;
     let filepath: string;
@@ -75,13 +78,14 @@ export async function POST(request: Request) {
       resolvedCategory = slot.category;
       filepath = buildFilepath(slot.category, slot.filename);
     } else {
-      filename = `${Date.now()}-${sanitizeFilename(file.name.replace(/\.[^.]+$/, ""))}.jpg`;
+      const ext = extensionFromMime(file.type);
+      filename = `${Date.now()}-${sanitizeFilename(file.name.replace(/\.[^.]+$/, ""))}.${ext}`;
       resolvedCategory = category || "gallery";
       ensureCategoryDir(resolvedCategory);
       filepath = buildFilepath(resolvedCategory, filename);
     }
 
-    await writeLocalImage(filepath, optimized);
+    await writeLocalImage(filepath, buffer);
 
     let assetId: string;
 
@@ -91,7 +95,7 @@ export async function POST(request: Request) {
         filepath,
         alt: alt || getMediaById(replaceId ?? "")?.alt || "",
         category: resolvedCategory,
-        externalUrl: externalUrl ?? null,
+        externalUrl: null,
       });
       assetId = asset.id;
     } else {
@@ -109,6 +113,7 @@ export async function POST(request: Request) {
       success: true,
       message: replaceId ? "Image replaced successfully." : "Image uploaded successfully.",
       id: assetId,
+      filepath,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Upload failed.";

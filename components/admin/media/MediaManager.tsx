@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MediaCard } from "@/components/admin/media/MediaCard";
 import { MediaUploader } from "@/components/admin/media/MediaUploader";
+import { SlotMediaCard } from "@/components/admin/media/SlotMediaCard";
 import { AdminCard } from "@/components/admin/shared/AdminCard";
 import type { MediaAsset, MediaCategory } from "@/types/media";
 import type { MediaSlotStatus } from "@/lib/domain/services/media";
@@ -45,11 +46,22 @@ export function MediaManager({
     [slots, activeCategory]
   );
 
+  const slotSources = (slot: MediaSlotStatus) => {
+    if (slot.mediaId) {
+      return (resolvedSources[slot.mediaId] ?? []).filter((source) =>
+        source.startsWith("/")
+      );
+    }
+
+    return slot.hasLocalFile ? [slot.filepath] : [];
+  };
+
   const statusLabel = (asset: MediaAsset) => {
-    const sources = resolvedSources[asset.id] ?? [];
+    const sources = (resolvedSources[asset.id] ?? []).filter((source) =>
+      source.startsWith("/")
+    );
     if (sources.length > 0) return "Available";
-    if (asset.externalUrl) return "External fallback";
-    return "Awaiting file";
+    return "Awaiting upload";
   };
 
   return (
@@ -59,9 +71,8 @@ export function MediaManager({
           Upload media
         </h2>
         <p className="mt-2 font-sans text-xs text-[var(--admin-muted)]">
-          Files are stored locally in <code>public/images/</code>. Metadata is
-          saved to <code>data/media.json</code> until Supabase Storage is
-          connected.
+          Images are saved to <code>public/images/</code>. Previews use your
+          browser — no Sharp required.
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -97,7 +108,8 @@ export function MediaManager({
               <option value="">General upload</option>
               {categorySlots.map((slot) => (
                 <option key={slot.slotKey} value={slot.slotKey}>
-                  {slot.slotKey} · {slot.hasLocalFile ? "local" : "missing"}
+                  {slot.slotKey} ·{" "}
+                  {slot.hasLocalFile ? "has file" : "needs upload"}
                 </option>
               ))}
             </select>
@@ -119,31 +131,20 @@ export function MediaManager({
 
       <section>
         <h2 className="font-sans text-sm font-semibold text-[var(--admin-text)]">
-          Registered slots
+          Image slots
         </h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <p className="mt-1 font-sans text-xs text-[var(--admin-muted)]">
+          Upload directly to each slot. Missing images show an Upload image
+          button — the interface stays usable.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {categorySlots.map((slot) => (
-            <AdminCard key={slot.slotKey}>
-              <p className="font-sans text-sm font-medium text-[var(--admin-text)]">
-                {slot.slotKey}
-              </p>
-              <p className="mt-1 font-sans text-xs text-[var(--admin-muted)]">
-                {slot.filepath}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <span className="rounded bg-[var(--admin-bg)] px-2 py-1 font-sans text-[0.65rem] text-[var(--admin-muted)]">
-                  {slot.hasLocalFile ? "Local file" : "No local file"}
-                </span>
-                <span className="rounded bg-[var(--admin-bg)] px-2 py-1 font-sans text-[0.65rem] text-[var(--admin-muted)]">
-                  {slot.hasUpload ? "Uploaded" : "Not uploaded"}
-                </span>
-                {slot.hasExternal && (
-                  <span className="rounded bg-[var(--admin-bg)] px-2 py-1 font-sans text-[0.65rem] text-[var(--admin-muted)]">
-                    External fallback
-                  </span>
-                )}
-              </div>
-            </AdminCard>
+            <SlotMediaCard
+              key={slot.slotKey}
+              slot={slot}
+              sources={slotSources(slot)}
+              onUpdated={refresh}
+            />
           ))}
         </div>
       </section>
@@ -157,7 +158,9 @@ export function MediaManager({
             <MediaCard
               key={asset.id}
               asset={asset}
-              sources={resolvedSources[asset.id] ?? [asset.filepath]}
+              sources={(resolvedSources[asset.id] ?? []).filter((source) =>
+                source.startsWith("/")
+              )}
               statusLabel={statusLabel(asset)}
               onUpdated={refresh}
             />
