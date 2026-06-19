@@ -1,0 +1,13 @@
+:root {
+  --admin-sidebar: 15rem;
+  --admin-bg: #f7f4ef;
+  --admin-surface: #ffffff;
+  --admin-border: #e5ddd2;
+  --admin-text: #1c1714;
+  --admin-muted: #6b6358;
+  --admin-accent: #b85c38;
+  --admin-accent-hover: #8f3f24;
+  --admin-success: #4a7c59;
+  --admin-warning: #a68b5b;
+  --admin-danger: #9e4a3a;
+}

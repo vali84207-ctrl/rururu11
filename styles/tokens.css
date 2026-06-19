@@ -1,0 +1,37 @@
+:root {
+  /* Palette — warm earth, aged parchment, deep route-indigo */
+  --color-parchment: #f4efe4;
+  --color-sand: #e2d5c0;
+  --color-dune: #c4a97d;
+  --color-terracotta: #b85c38;
+  --color-terracotta-deep: #8f3f24;
+  --color-indigo: #2a3a5c;
+  --color-indigo-deep: #1a2438;
+  --color-ink: #1c1714;
+  --color-ink-muted: #5c5349;
+  --color-sage: #6a7560;
+  --color-gold: #a68b5b;
+  --color-cream: #faf7f2;
+  --color-border: #d9cfc0;
+  --color-border-subtle: #ebe4d8;
+
+  /* Typography scale */
+  --text-display: clamp(2.75rem, 6vw, 5rem);
+  --text-headline: clamp(2rem, 4vw, 3.25rem);
+  --text-title: clamp(1.5rem, 2.5vw, 2rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* Spacing */
+  --section-padding-y: clamp(4rem, 10vw, 8rem);
+  --container-max: 76rem;
+  --container-narrow: 42rem;
+  --container-wide: 90rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+}
